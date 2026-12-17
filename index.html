@@ -8,7 +8,28 @@
 @media(max-width:740px){.nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.nav button{font-size:12px;min-height:39px;padding:7px 3px}.signature{margin-bottom:4px}}
 @media(max-width:350px){.nav button{font-size:11px}}
 @media(orientation:landscape) and (max-height:480px){.nav{grid-template-columns:repeat(6,minmax(0,1fr))}.nav button{font-size:11px;min-height:31px;padding:4px 2px}.signature{font-size:11px;margin-bottom:2px}}
-</style></head><body><header><h1>✨ Urednost, čistoća i zdravlje muslimana</h1><p>Ilmihal 2 • Interaktivna mektebska lekcija</p></header><div class="sticky"><div class="signature">Pripremio Abdo ef. Rekić</div><nav class="nav" id="nav"><button data-tab="lesson" class="active">📖 Lekcija</button><button data-tab="cards">🗂️ Kartice</button><button data-tab="memo">🧠 Memori</button><button data-tab="practice">✍️ Vježba</button><button data-tab="quiz">🏆 Kviz 15</button><button data-tab="downloads">⬇️ Downloads</button></nav></div><main>
+</style><style id="mekteb-online-only-style">a[download],button[id*="download" i],button[class*="download" i],button[onclick*="download" i],a[id*="download" i],[data-tab*="download" i],[data-page*="download" i],#downloads,#download,#downloadBtn,#dl,[data-mekteb-online-hidden]{display:none!important}</style>
+<script id="mekteb-online-only-script">
+(function(){
+"use strict";
+const selector='a[download],button,a,[role="button"],input[type="button"],input[type="submit"],[data-tab],[data-page]';
+function isDownload(e){
+ if(!e||!e.getAttribute)return false;
+ const label=(e.textContent||e.value||'').trim();
+ if(/(?:poveznic|početni ekran|početni zaslon|izvještaj)/i.test(label))return false;
+ if(e.hasAttribute('download'))return true;
+ const attrs=['id','class','onclick','data-tab','data-page'].map(k=>e.getAttribute(k)||'').join(' ');
+ if(/\b(?:download\w*|dl|preuzmi\w*|saveHTML|exportHTML|saveGame)\b/i.test(attrs))return true;
+ return /^(?:[\s↓⬇⇩📥💾\uFE0F]*)(?:downloads?|preuzmi(?:te|t)?|sačuvaj HTML|spremi HTML)(?:\s|$)/i.test(label);
+}
+function hide(e){if(!isDownload(e))return;e.setAttribute('data-mekteb-online-hidden','');if(e.tagName==='A')e.removeAttribute('href');if('disabled'in e)e.disabled=true;}
+function scan(){document.querySelectorAll(selector).forEach(hide);document.querySelectorAll('audio,video').forEach(e=>{const old=e.getAttribute('controlslist')||'';if(!old.includes('nodownload'))e.setAttribute('controlslist',(old+' nodownload').trim());});}
+document.addEventListener('click',function(ev){const el=ev.target&&ev.target.closest&&ev.target.closest(selector);if(isDownload(el)){ev.preventDefault();ev.stopImmediatePropagation();}},true);
+function init(){scan();new MutationObserver(function(records){for(const r of records)for(const n of r.addedNodes){if(n.nodeType!==1)continue;if(n.matches(selector))hide(n);n.querySelectorAll(selector).forEach(hide);const media=n.matches('audio,video')?[n]:Array.from(n.querySelectorAll('audio,video'));for(const e of media){const old=e.getAttribute('controlslist')||'';if(!old.includes('nodownload'))e.setAttribute('controlslist',(old+' nodownload').trim());}}}).observe(document.body,{childList:true,subtree:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+</head><body><header><h1>✨ Urednost, čistoća i zdravlje muslimana</h1><p>Ilmihal 2 • Interaktivna mektebska lekcija</p></header><div class="sticky"><div class="signature">Pripremio Abdo ef. Rekić</div><nav class="nav" id="nav"><button data-tab="lesson" class="active">📖 Lekcija</button><button data-tab="cards">🗂️ Kartice</button><button data-tab="memo">🧠 Memori</button><button data-tab="practice">✍️ Vježba</button><button data-tab="quiz">🏆 Kviz 15</button><button data-tab="downloads">⬇️ Downloads</button></nav></div><main>
 <section class="panel active" id="lesson"><h2>📖 Urednost, čistoća i zdravlje muslimana</h2><p class="muted">Gradivo se prikazuje na istom mjestu. Koristi dugmad ispod za prelazak na sljedeći dio.</p><div id="lessonFrame" class="lessonframe"></div><div class="pager"><button class="btn alt" id="prevLesson">← Prethodna</button><span class="pagecount" id="lessonCount"></span><button class="btn" id="nextLesson">Sljedeća →</button></div></section>
 <section class="panel" id="cards"><h2>🗂️ Kartice za učenje</h2><p class="muted">Dodirni karticu da vidiš odgovor. Ukupno 24 kartice (10 osnovnih + 14 memori parova).</p><div class="cardgrid" id="cardsGrid"></div><div class="pager"><button class="btn alt" id="prevCard">← Prethodna</button><span class="pagecount" id="cardCount"></span><button class="btn" id="nextCard">Sljedeća →</button></div></section>
 <section class="panel" id="memo"><h2>🧠 Memori igra</h2><p>Pronađi odgovarajuće parove pojmova i objašnjenja.</p><div class="toolbar"><label>Broj parova: <select id="difficulty"><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="14">14</option></select></label><button class="btn" id="newMemo">Nova igra</button><b id="memoScore"></b></div><div class="memory" id="memoryGrid"></div></section>
